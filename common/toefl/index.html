@@ -1,0 +1,79 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>토플 문제집</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f0f4ff;color:#172343;margin:0;padding:20px;line-height:1.55}
+main{max-width:720px;margin:auto}a{color:#3458ba}
+section{background:#fff;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 5px 20px #182a4810}
+h1{font-size:clamp(24px,6vw,34px);margin:10px 0 4px}h2{font-size:19px;margin:8px 0 14px;white-space:pre-line}
+small{color:#526174}progress{width:100%;accent-color:#3458ba}
+.part{display:inline-block;font-size:12px;font-weight:700;background:#3458ba;color:#fff;border-radius:999px;padding:3px 10px;margin-right:6px}
+.dir{font-size:13px;color:#526174;margin:8px 0}
+.passage{background:#f6f8fd;border:1px solid #dbe3f3;border-radius:14px;padding:14px 16px;margin:10px 0;white-space:pre-line;font-size:15px}
+.passage table{border-collapse:collapse;width:100%;white-space:normal}.passage td,.passage th{border:1px solid #cbd5e1;padding:6px 8px;font-size:14px;text-align:left}
+.figure{text-align:center;margin:10px 0}.figure svg{max-width:100%;height:auto;border-radius:12px;border:1px solid #dbe3f3}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;padding:13px 14px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#172343;text-align:left;font:inherit;cursor:pointer}
+.opt .lb{font-weight:700;min-width:28px;color:#3458ba}
+.opt:disabled{cursor:default}.opt.correct{background:#d1fae5;border-color:#059669}.opt.wrong{background:#fee2e2;border-color:#dc2626}
+.btn{display:block;width:100%;padding:14px;margin:9px 0;border:0;border-radius:12px;background:#3458ba;color:#fff;font:inherit;font-weight:600;cursor:pointer;text-align:center}
+.btn.ghost{background:#fff;color:#3458ba;border:1px solid #3458ba}.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.audio{display:flex;align-items:center;gap:10px;background:#eef2ff;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.audio button{border:0;background:#3458ba;color:#fff;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+#feedback{margin:12px 0 0;font-size:15px}.ok{color:#047857;font-weight:700}.no{color:#b91c1c;font-weight:700}
+.script{font-size:14px;background:#fffbea;border:1px solid #f3e3a3;border-radius:12px;padding:10px 12px;margin-top:10px;white-space:pre-line}
+.timer{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.phase{text-align:center;font-weight:700;color:#3458ba}
+.checks label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}
+textarea{width:100%;min-height:180px;border:1px solid #cbd5e1;border-radius:12px;padding:12px;font:inherit}
+.wc{font-size:13px;color:#526174;text-align:right}
+.note{font-size:13px;color:#526174}
+[hidden]{display:none!important}
+</style></head><body><main>
+<a href="../../index.html">← 전체 문제집</a>
+<h1>🌎 토플</h1>
+<p>2026년 개편 TOEFL iBT 유형 10문항 (Reading·Listening·Writing·Speaking)</p>
+<p class="note">2026년 1월 개편 형식을 따랐습니다. 실제 Complete the Words는 철자를 직접 입력하고 Build a Sentence는 단어를 끌어 배열하지만, 여기서는 선택형으로 바꿨습니다.</p>
+<progress id="bar" max="10" value="0"></progress>
+<section id="card">
+  <div><span class="part" id="part"></span><small id="count"></small></div>
+  <div class="dir" id="dir"></div>
+  <div id="media"></div>
+  <h2 id="question"></h2>
+  <div id="body"></div>
+  <p id="feedback" role="status"></p>
+  <div id="extra"></div>
+  <button class="btn" id="next" hidden>다음 문제</button>
+  <button class="btn" id="restart" hidden>다시 풀기</button>
+</section>
+<small>AI 생성 연습용 자료 · 실제 시험 문제가 아니며 시험 주관 기관과 관련이 없습니다. 최신 출제 기준은 공식 안내를 확인하세요.</small>
+</main>
+<script>
+const EXAM={"lang": "en-US", "labels": "ABCD", "items": [{"type": "mcq", "part": "Reading · Complete the Words", "q": "Bees play an important role in the pollin_____ of many food crops.", "opts": ["pollinate", "pollination", "pollinator", "pollinating"], "a": 1, "ex": "the ______ of 구조이므로 명사 pollination(수분)이 알맞습니다.", "dir": "문맥에 맞게 단어를 완성하세요."}, {"type": "mcq", "part": "Reading · Complete the Words", "q": "Scientists coll_____ data from hundreds of weather stations every hour.", "opts": ["collapse", "collide", "collect", "college"], "a": 2, "ex": "자료를 \"수집하다\"는 collect입니다.", "dir": "문맥에 맞게 단어를 완성하세요."}, {"type": "mcq", "part": "Reading · Read in Daily Life", "q": "What will change on October 1?", "opts": ["The library will close earlier on weekdays.", "The study room will close at 10 p.m.", "The library will open on weekends.", "Students will need a new ID card."], "a": 0, "ex": "평일 폐관 시간이 자정에서 오후 10시로 당겨집니다. 24시간 열람실은 그대로 운영됩니다.", "dir": "안내문을 읽고 질문에 답하세요.", "passage": "LIBRARY HOURS CHANGE\nStarting October 1, the main library will close at 10 p.m. instead of midnight on weekdays. The 24-hour study room on the first floor will remain open as usual. Please note that students must show their student ID card to enter the building after 8 p.m."}, {"type": "mcq", "part": "Reading · Read in Daily Life", "q": "What must students do to enter the building after 8 p.m.?", "opts": ["Make a reservation online", "Show their student ID card", "Use the back entrance", "Pay a small fee"], "a": 1, "ex": "오후 8시 이후에는 학생증을 보여 줘야 입장할 수 있다고 했습니다.", "dir": "안내문을 읽고 질문에 답하세요.", "passage": "LIBRARY HOURS CHANGE\nStarting October 1, the main library will close at 10 p.m. instead of midnight on weekdays. The 24-hour study room on the first floor will remain open as usual. Please note that students must show their student ID card to enter the building after 8 p.m."}, {"type": "mcq", "part": "Reading · Academic Passage", "q": "What is the passage mainly about?", "opts": ["How kelp forests produce oxygen", "Why sea otters are considered a keystone species", "Where sea urchins are hunted", "How to protect coastal cities"], "a": 1, "ex": "수달 → 성게 → 켈프로 이어지는 영향을 설명하며 수달을 핵심종이라 부르는 이유를 말하는 글입니다.", "dir": "글을 읽고 질문에 답하세요.", "passage": "Sea otters live along the coasts of the North Pacific and feed on sea urchins. Sea urchins, in turn, eat kelp, a large seaweed that forms underwater forests. When otter populations decline, urchin numbers can grow rapidly and destroy kelp forests, leaving behind areas with little life. For this reason, ecologists describe the sea otter as a keystone species: an animal whose effect on its ecosystem is much larger than its numbers would suggest."}, {"type": "mcq", "part": "Reading · Academic Passage", "q": "The word \"decline\" in the passage is closest in meaning to", "opts": ["increase", "migrate", "decrease", "recover"], "a": 2, "ex": "populations decline은 \"개체 수가 줄어들다\"이므로 decrease와 뜻이 가장 가깝습니다.", "dir": "글을 읽고 질문에 답하세요.", "passage": "Sea otters live along the coasts of the North Pacific and feed on sea urchins. Sea urchins, in turn, eat kelp, a large seaweed that forms underwater forests. When otter populations decline, urchin numbers can grow rapidly and destroy kelp forests, leaving behind areas with little life. For this reason, ecologists describe the sea otter as a keystone species: an animal whose effect on its ecosystem is much larger than its numbers would suggest."}, {"type": "mcq", "part": "Listening · Choose a Response", "q": "Choose the best response.", "opts": ["Yes, they're on the course website.", "He's a professor of biology.", "I posted a letter yesterday.", "The slides were slippery."], "a": 0, "ex": "교수가 슬라이드를 올렸는지 묻는 말에 \"강의 웹사이트에 있다\"고 답한 (A)가 알맞습니다.", "dir": "말을 듣고 가장 알맞은 응답을 고르세요.", "audio": "Do you know if the professor posted the lecture slides yet?"}, {"type": "mcq", "part": "Listening · Announcement", "q": "Why has the location of the career fair changed?", "opts": ["The gym is being repaired.", "More companies are participating.", "The student center is under construction.", "It was moved to a different day."], "a": 2, "ex": "학생회관 공사 때문에 체육관으로 장소가 바뀌었다고 안내했습니다.", "dir": "안내 방송을 듣고 질문에 답하세요.", "audio": "Attention, students. The career fair scheduled for this Thursday has been moved to the gymnasium because of construction work in the student center. The time has not changed. Please remember to bring printed copies of your resume."}, {"type": "mcq", "part": "Writing · Build a Sentence", "q": "Arrange the words: would / to / like / join / you / our study group", "opts": ["You would like to join our study group?", "Would you like to join our study group?", "Would like you to join our study group?", "Would you join like to our study group?"], "a": 1, "ex": "권유 의문문은 Would + 주어 + like to + 동사원형 순서입니다.", "dir": "단어를 바르게 배열한 문장을 고르세요."}, {"type": "speak", "part": "Speaking · Take an Interview", "q": "Interviewer: Tell me about a skill you would like to learn in the next few years and explain why.", "prep": 0, "resp": 45, "sample": "I'd like to learn data analysis. These days, almost every job uses data to make decisions, so I think this skill will help me in my future career. I'm planning to take an online course next semester and practice with real data from my major.", "checks": ["질문에 바로 답했다(배우고 싶은 기술)", "이유를 구체적으로 말했다", "계획이나 예시를 덧붙였다", "45초 안에 자연스럽게 끝냈다"]}]};
+const $=id=>document.getElementById(id);
+const items=EXAM.items;let i=0,score=0,mcqTotal=0,speakDone=0,speakTotal=0,timers=[];
+const LBL={ABCD:['(A)','(B)','(C)','(D)','(E)'],abcd:['(a)','(b)','(c)','(d)','(e)'],num:['1','2','3','4','5'],circle:['①','②','③','④','⑤'],hsk:['A','B','C','D','E']};
+function clearTimers(){timers.forEach(t=>clearInterval(t));timers=[];if(window.speechSynthesis)speechSynthesis.cancel()}
+function speak(text,lang){if(!window.speechSynthesis){alert('이 브라우저는 음성 재생을 지원하지 않습니다. 스크립트를 보고 풀어 주세요.');return}speechSynthesis.cancel();const parts=text.split('\n').filter(Boolean);parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.replace(/^[^:：\s]{1,12}[:：]\s*/,''));u.lang=lang||EXAM.lang||'en-US';u.rate=EXAM.rate||0.95;speechSynthesis.speak(u)})}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function start(){i=0;score=0;mcqTotal=items.filter(x=>x.type==='mcq').length;speakTotal=items.filter(x=>x.type!=='mcq').length;speakDone=0;show()}
+function show(){clearTimers();$('bar').max=items.length;$('bar').value=i;$('next').hidden=true;$('restart').hidden=true;$('feedback').textContent='';$('extra').replaceChildren();$('body').replaceChildren();$('media').replaceChildren();
+ if(i===items.length){$('part').textContent='결과';$('count').textContent='';$('dir').textContent='';let h='';if(mcqTotal)h+=`객관식 ${score} / ${mcqTotal} 정답`;if(speakTotal)h+=(h?'\n':'')+`말하기·쓰기 ${speakTotal}문항 자가 점검 완료`;$('question').textContent=h;$('restart').hidden=false;return}
+ const q=items[i];$('part').textContent=q.part||'';$('count').textContent=`문제 ${i+1} / ${items.length}`;$('dir').textContent=q.dir||'';
+ if(q.svg)$('media').append(el('div','figure',q.svg));
+ if(q.passage)$('media').append(el('div','passage',q.passage));
+ if(q.audio){const a=el('div','audio');const b=el('button',null,'▶ 듣기');b.onclick=()=>speak(q.audio,q.lang);a.append(b,el('span',null,'음성을 들은 뒤 답을 고르세요. (스크립트는 답을 고른 뒤 공개)'));$('media').append(a)}
+ $('question').innerHTML=q.q||'';
+ if(q.type==='mcq')renderMcq(q);else if(q.type==='speak')renderSpeak(q);else renderWrite(q)}
+function renderMcq(q){const lab=LBL[q.labels||EXAM.labels||'ABCD'];q.opts.forEach((o,k)=>{const b=el('button','opt');b.append(el('span','lb',lab[k]));b.append(el('span',null,q.hide?'':o));b.onclick=()=>{const ok=k===q.a;if(ok)score++;[...$('body').children].forEach((x,j)=>{x.disabled=true;if(q.hide)x.lastChild.textContent=q.opts[j];if(j===q.a)x.classList.add('correct')});if(!ok)b.classList.add('wrong');$('feedback').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'정답!':'오답.'}</span> 정답 ${lab[q.a]}. ${q.ex||''}`;if(q.audio)$('extra').append(el('div','script','📄 스크립트\n'+q.audio));finish()};$('body').append(b)})}
+function countdown(sec,label,done){const ph=el('div','phase',label),tm=el('div','timer');$('body').append(ph,tm);let s=sec;const f=()=>{tm.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};f();const t=setInterval(()=>{s--;f();if(s<=0){clearInterval(t);ph.remove();tm.remove();done()}},1000);timers.push(t)}
+let rec=null,chunks=[];
+function startRec(){if(!navigator.mediaDevices||!window.MediaRecorder)return;navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const au=el('audio');au.controls=true;au.src=URL.createObjectURL(new Blob(chunks));au.style.width='100%';$('extra').prepend(el('div','note','🎧 내 답변 다시 듣기'),au)};rec.start()}).catch(()=>{rec=null})}
+function stopRec(){if(rec&&rec.state==='recording')rec.stop();rec=null}
+function reveal(q){$('extra').append(el('div','script','💡 모범 답안 예시\n'+q.sample));const c=el('div','checks');c.append(el('div','note','스스로 점검해 보세요'));q.checks.forEach(t=>{const l=el('label');const cb=el('input');cb.type='checkbox';l.append(cb,el('span',null,t));c.append(l)});$('extra').append(c);speakDone++;finish()}
+function renderSpeak(q){const go=el('button','btn',q.prep?`준비 시작 (준비 ${q.prep}초 · 답변 ${q.resp}초)`:`답변 시작 (${q.resp}초)`);const rc=el('label','note');const cb=el('input');cb.type='checkbox';cb.checked=true;rc.append(cb,document.createTextNode(' 답변 녹음하기 (마이크 허용 필요, 기기에만 저장)'));const skip=el('button','btn ghost','타이머 없이 모범 답안 보기');$('body').append(go,rc,skip);
+ const answer=()=>{if(cb.checked)startRec();countdown(q.resp,'🎙 답변하세요',()=>{stopRec();reveal(q)})};
+ go.onclick=()=>{go.remove();rc.remove();skip.remove();if(q.prep)countdown(q.prep,'⏳ 준비 시간',()=>{answer()});else answer()};
+ skip.onclick=()=>{clearTimers();go.remove();rc.remove();skip.remove();reveal(q)}}
+function renderWrite(q){const ta=el('textarea');ta.placeholder='여기에 답안을 작성하세요';const wc=el('div','wc','0 words');ta.oninput=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' words'+(q.min?` (권장 ${q.min}단어 이상)`:'')};const b=el('button','btn','작성 완료 · 모범 답안 보기');b.onclick=()=>{b.disabled=true;reveal(q)};$('body').append(ta,wc,b)}
+function finish(){$('next').hidden=false;$('next').textContent=i===items.length-1?'결과 보기':'다음 문제';$('bar').value=i+1}
+$('next').onclick=()=>{stopRec();i++;show()};$('restart').onclick=start;start();
+</script></body></html>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSK 중국어 문제집</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f0f4ff;color:#172343;margin:0;padding:20px;line-height:1.55}
+main{max-width:720px;margin:auto}a{color:#3458ba}
+section{background:#fff;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 5px 20px #182a4810}
+h1{font-size:clamp(24px,6vw,34px);margin:10px 0 4px}h2{font-size:19px;margin:8px 0 14px;white-space:pre-line}
+small{color:#526174}progress{width:100%;accent-color:#3458ba}
+.part{display:inline-block;font-size:12px;font-weight:700;background:#3458ba;color:#fff;border-radius:999px;padding:3px 10px;margin-right:6px}
+.dir{font-size:13px;color:#526174;margin:8px 0}
+.passage{background:#f6f8fd;border:1px solid #dbe3f3;border-radius:14px;padding:14px 16px;margin:10px 0;white-space:pre-line;font-size:15px}
+.passage table{border-collapse:collapse;width:100%;white-space:normal}.passage td,.passage th{border:1px solid #cbd5e1;padding:6px 8px;font-size:14px;text-align:left}
+.figure{text-align:center;margin:10px 0}.figure svg{max-width:100%;height:auto;border-radius:12px;border:1px solid #dbe3f3}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;padding:13px 14px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#172343;text-align:left;font:inherit;cursor:pointer}
+.opt .lb{font-weight:700;min-width:28px;color:#3458ba}
+.opt:disabled{cursor:default}.opt.correct{background:#d1fae5;border-color:#059669}.opt.wrong{background:#fee2e2;border-color:#dc2626}
+.btn{display:block;width:100%;padding:14px;margin:9px 0;border:0;border-radius:12px;background:#3458ba;color:#fff;font:inherit;font-weight:600;cursor:pointer;text-align:center}
+.btn.ghost{background:#fff;color:#3458ba;border:1px solid #3458ba}.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.audio{display:flex;align-items:center;gap:10px;background:#eef2ff;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.audio button{border:0;background:#3458ba;color:#fff;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+#feedback{margin:12px 0 0;font-size:15px}.ok{color:#047857;font-weight:700}.no{color:#b91c1c;font-weight:700}
+.script{font-size:14px;background:#fffbea;border:1px solid #f3e3a3;border-radius:12px;padding:10px 12px;margin-top:10px;white-space:pre-line}
+.timer{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.phase{text-align:center;font-weight:700;color:#3458ba}
+.checks label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}
+textarea{width:100%;min-height:180px;border:1px solid #cbd5e1;border-radius:12px;padding:12px;font:inherit}
+.wc{font-size:13px;color:#526174;text-align:right}
+.note{font-size:13px;color:#526174}
+[hidden]{display:none!important}
+</style></head><body><main>
+<a href="../../index.html">← 전체 문제집</a>
+<h1>🇨🇳 HSK 중국어</h1>
+<p>HSK 4급 · 듣기·독해·쓰기 10문항</p>
+<p class="note">실제 HSK 4급은 듣기 45문항, 독해 40문항, 쓰기 15문항입니다. 쓰기 배열 문항은 선택형으로 바꿨습니다.</p>
+<progress id="bar" max="10" value="0"></progress>
+<section id="card">
+  <div><span class="part" id="part"></span><small id="count"></small></div>
+  <div class="dir" id="dir"></div>
+  <div id="media"></div>
+  <h2 id="question"></h2>
+  <div id="body"></div>
+  <p id="feedback" role="status"></p>
+  <div id="extra"></div>
+  <button class="btn" id="next" hidden>다음 문제</button>
+  <button class="btn" id="restart" hidden>다시 풀기</button>
+</section>
+<small>AI 생성 연습용 자료 · 실제 시험 문제가 아니며 시험 주관 기관과 관련이 없습니다. 최신 출제 기준은 공식 안내를 확인하세요.</small>
+</main>
+<script>
+const EXAM={"lang": "zh-CN", "labels": "hsk", "items": [{"type": "mcq", "part": "听力 第一部分", "q": "★ 他周末去爬山了。", "opts": ["对 (√)", "错 (×)"], "a": 1, "ex": "원래 등산하려 했지만 비 소식 때문에 집에서 책을 읽었다고 했으므로 틀린 문장입니다.", "dir": "녹음을 듣고 ★ 문장이 맞는지 판단하세요.", "audio": "我本来打算周末去爬山，但是天气预报说会下大雨，所以只好在家看书了。"}, {"type": "mcq", "part": "听力 第一部分", "q": "★ 这家饭店很受欢迎。", "opts": ["对 (√)", "错 (×)"], "a": 0, "ex": "싸고 맛있어서 매일 점심 손님이 많다고 했으므로 맞는 문장입니다.", "dir": "녹음을 듣고 ★ 문장이 맞는지 판단하세요.", "audio": "这家饭店的菜不但便宜，而且味道很好，所以每天中午都有很多人。"}, {"type": "mcq", "part": "听力 第二部分", "q": "问：男的在等谁？", "opts": ["小王", "经理", "他妻子", "出租车"], "a": 0, "ex": "남자는 샤오왕이 5시에 데리러 온다고 해서 기다리고 있습니다.", "dir": "대화를 듣고 질문에 알맞은 답을 고르세요.", "audio": "女：你怎么还没走？\n男：我在等小王，他说五点来接我。"}, {"type": "mcq", "part": "阅读 第一部分", "q": "这次考试他准备得很（　），所以成绩很好。", "opts": ["随便", "感动", "充分", "危险"], "a": 2, "ex": "\"준비를 충분히 했다\"는 准备得很充分입니다.", "dir": "빈칸에 알맞은 단어를 고르세요."}, {"type": "mcq", "part": "阅读 第一部分", "q": "请你（　）一下这个句子的意思。", "opts": ["解释", "原谅", "打扰", "适应"], "a": 0, "ex": "\"문장의 뜻을 설명하다\"는 解释입니다.", "dir": "빈칸에 알맞은 단어를 고르세요."}, {"type": "mcq", "part": "阅读 第二部分", "q": "A 所以我们决定改天再去　B 但是今天的雨下得特别大　C 我们原来打算下午去公园", "opts": ["C A B", "B A C", "C B A", "A C B"], "a": 2, "ex": "원래 계획(C) → 그런데 비가 많이 옴(B, 但是) → 그래서 다른 날 가기로 함(A, 所以) 순서입니다.", "dir": "문장을 바른 순서로 배열한 것을 고르세요."}, {"type": "mcq", "part": "阅读 第三部分", "q": "★ 专家建议：", "opts": ["不要喝咖啡", "晚上喝咖啡", "吃完早饭以后再喝咖啡", "多喝茶"], "a": 2, "ex": "빈속에 커피를 마시면 위가 불편할 수 있으니 아침을 먹은 뒤 마시라고 했습니다.", "dir": "글을 읽고 질문에 답하세요.", "passage": "很多人觉得早上喝一杯咖啡能让人更有精神。不过，专家提醒，空腹喝咖啡可能会让胃不舒服，最好吃完早饭以后再喝。"}, {"type": "mcq", "part": "阅读 第三部分", "q": "★ 关于小李，可以知道：", "opts": ["不喜欢看报纸", "坚持每天练习写汉字", "觉得汉字很容易", "学了五年汉语"], "a": 1, "ex": "매일 한자 열 개씩 쓰는 연습을 해서 지금은 신문을 읽을 수 있게 되었습니다.", "dir": "글을 읽고 질문에 답하세요.", "passage": "小李学汉语已经两年了。刚开始他觉得汉字很难，后来他每天写十个汉字，现在已经能看懂中文报纸了。"}, {"type": "mcq", "part": "书写 第一部分", "q": "把 / 他 / 护照 / 忘在家里了", "opts": ["把他护照忘在家里了。", "他护照把忘在家里了。", "他把护照忘在家里了。", "护照他把忘在家里了。"], "a": 2, "ex": "把자문은 주어 + 把 + 목적어 + 동사 + 기타 성분 순서입니다.", "dir": "단어를 배열해 바른 문장을 고르세요."}, {"type": "mcq", "part": "书写 第一部分", "q": "比 / 今天 / 昨天 / 冷 / 一点儿", "opts": ["今天比冷昨天一点儿。", "今天冷比昨天一点儿。", "今天比昨天冷一点儿。", "昨天今天比冷一点儿。"], "a": 2, "ex": "비교문은 A + 比 + B + 형용사 + 정도(一点儿) 순서입니다.", "dir": "단어를 배열해 바른 문장을 고르세요."}]};
+const $=id=>document.getElementById(id);
+const items=EXAM.items;let i=0,score=0,mcqTotal=0,speakDone=0,speakTotal=0,timers=[];
+const LBL={ABCD:['(A)','(B)','(C)','(D)','(E)'],abcd:['(a)','(b)','(c)','(d)','(e)'],num:['1','2','3','4','5'],circle:['①','②','③','④','⑤'],hsk:['A','B','C','D','E']};
+function clearTimers(){timers.forEach(t=>clearInterval(t));timers=[];if(window.speechSynthesis)speechSynthesis.cancel()}
+function speak(text,lang){if(!window.speechSynthesis){alert('이 브라우저는 음성 재생을 지원하지 않습니다. 스크립트를 보고 풀어 주세요.');return}speechSynthesis.cancel();const parts=text.split('\n').filter(Boolean);parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.replace(/^[^:：\s]{1,12}[:：]\s*/,''));u.lang=lang||EXAM.lang||'en-US';u.rate=EXAM.rate||0.95;speechSynthesis.speak(u)})}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function start(){i=0;score=0;mcqTotal=items.filter(x=>x.type==='mcq').length;speakTotal=items.filter(x=>x.type!=='mcq').length;speakDone=0;show()}
+function show(){clearTimers();$('bar').max=items.length;$('bar').value=i;$('next').hidden=true;$('restart').hidden=true;$('feedback').textContent='';$('extra').replaceChildren();$('body').replaceChildren();$('media').replaceChildren();
+ if(i===items.length){$('part').textContent='결과';$('count').textContent='';$('dir').textContent='';let h='';if(mcqTotal)h+=`객관식 ${score} / ${mcqTotal} 정답`;if(speakTotal)h+=(h?'\n':'')+`말하기·쓰기 ${speakTotal}문항 자가 점검 완료`;$('question').textContent=h;$('restart').hidden=false;return}
+ const q=items[i];$('part').textContent=q.part||'';$('count').textContent=`문제 ${i+1} / ${items.length}`;$('dir').textContent=q.dir||'';
+ if(q.svg)$('media').append(el('div','figure',q.svg));
+ if(q.passage)$('media').append(el('div','passage',q.passage));
+ if(q.audio){const a=el('div','audio');const b=el('button',null,'▶ 듣기');b.onclick=()=>speak(q.audio,q.lang);a.append(b,el('span',null,'음성을 들은 뒤 답을 고르세요. (스크립트는 답을 고른 뒤 공개)'));$('media').append(a)}
+ $('question').innerHTML=q.q||'';
+ if(q.type==='mcq')renderMcq(q);else if(q.type==='speak')renderSpeak(q);else renderWrite(q)}
+function renderMcq(q){const lab=LBL[q.labels||EXAM.labels||'ABCD'];q.opts.forEach((o,k)=>{const b=el('button','opt');b.append(el('span','lb',lab[k]));b.append(el('span',null,q.hide?'':o));b.onclick=()=>{const ok=k===q.a;if(ok)score++;[...$('body').children].forEach((x,j)=>{x.disabled=true;if(q.hide)x.lastChild.textContent=q.opts[j];if(j===q.a)x.classList.add('correct')});if(!ok)b.classList.add('wrong');$('feedback').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'정답!':'오답.'}</span> 정답 ${lab[q.a]}. ${q.ex||''}`;if(q.audio)$('extra').append(el('div','script','📄 스크립트\n'+q.audio));finish()};$('body').append(b)})}
+function countdown(sec,label,done){const ph=el('div','phase',label),tm=el('div','timer');$('body').append(ph,tm);let s=sec;const f=()=>{tm.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};f();const t=setInterval(()=>{s--;f();if(s<=0){clearInterval(t);ph.remove();tm.remove();done()}},1000);timers.push(t)}
+let rec=null,chunks=[];
+function startRec(){if(!navigator.mediaDevices||!window.MediaRecorder)return;navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const au=el('audio');au.controls=true;au.src=URL.createObjectURL(new Blob(chunks));au.style.width='100%';$('extra').prepend(el('div','note','🎧 내 답변 다시 듣기'),au)};rec.start()}).catch(()=>{rec=null})}
+function stopRec(){if(rec&&rec.state==='recording')rec.stop();rec=null}
+function reveal(q){$('extra').append(el('div','script','💡 모범 답안 예시\n'+q.sample));const c=el('div','checks');c.append(el('div','note','스스로 점검해 보세요'));q.checks.forEach(t=>{const l=el('label');const cb=el('input');cb.type='checkbox';l.append(cb,el('span',null,t));c.append(l)});$('extra').append(c);speakDone++;finish()}
+function renderSpeak(q){const go=el('button','btn',q.prep?`준비 시작 (준비 ${q.prep}초 · 답변 ${q.resp}초)`:`답변 시작 (${q.resp}초)`);const rc=el('label','note');const cb=el('input');cb.type='checkbox';cb.checked=true;rc.append(cb,document.createTextNode(' 답변 녹음하기 (마이크 허용 필요, 기기에만 저장)'));const skip=el('button','btn ghost','타이머 없이 모범 답안 보기');$('body').append(go,rc,skip);
+ const answer=()=>{if(cb.checked)startRec();countdown(q.resp,'🎙 답변하세요',()=>{stopRec();reveal(q)})};
+ go.onclick=()=>{go.remove();rc.remove();skip.remove();if(q.prep)countdown(q.prep,'⏳ 준비 시간',()=>{answer()});else answer()};
+ skip.onclick=()=>{clearTimers();go.remove();rc.remove();skip.remove();reveal(q)}}
+function renderWrite(q){const ta=el('textarea');ta.placeholder='여기에 답안을 작성하세요';const wc=el('div','wc','0 words');ta.oninput=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' words'+(q.min?` (권장 ${q.min}단어 이상)`:'')};const b=el('button','btn','작성 완료 · 모범 답안 보기');b.onclick=()=>{b.disabled=true;reveal(q)};$('body').append(ta,wc,b)}
+function finish(){$('next').hidden=false;$('next').textContent=i===items.length-1?'결과 보기':'다음 문제';$('bar').value=i+1}
+$('next').onclick=()=>{stopRec();i++;show()};$('restart').onclick=start;start();
+</script></body></html>

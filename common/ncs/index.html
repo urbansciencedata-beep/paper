@@ -1,0 +1,79 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NCS 직업기초능력 문제집</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f0f4ff;color:#172343;margin:0;padding:20px;line-height:1.55}
+main{max-width:720px;margin:auto}a{color:#3458ba}
+section{background:#fff;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 5px 20px #182a4810}
+h1{font-size:clamp(24px,6vw,34px);margin:10px 0 4px}h2{font-size:19px;margin:8px 0 14px;white-space:pre-line}
+small{color:#526174}progress{width:100%;accent-color:#3458ba}
+.part{display:inline-block;font-size:12px;font-weight:700;background:#3458ba;color:#fff;border-radius:999px;padding:3px 10px;margin-right:6px}
+.dir{font-size:13px;color:#526174;margin:8px 0}
+.passage{background:#f6f8fd;border:1px solid #dbe3f3;border-radius:14px;padding:14px 16px;margin:10px 0;white-space:pre-line;font-size:15px}
+.passage table{border-collapse:collapse;width:100%;white-space:normal}.passage td,.passage th{border:1px solid #cbd5e1;padding:6px 8px;font-size:14px;text-align:left}
+.figure{text-align:center;margin:10px 0}.figure svg{max-width:100%;height:auto;border-radius:12px;border:1px solid #dbe3f3}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;padding:13px 14px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#172343;text-align:left;font:inherit;cursor:pointer}
+.opt .lb{font-weight:700;min-width:28px;color:#3458ba}
+.opt:disabled{cursor:default}.opt.correct{background:#d1fae5;border-color:#059669}.opt.wrong{background:#fee2e2;border-color:#dc2626}
+.btn{display:block;width:100%;padding:14px;margin:9px 0;border:0;border-radius:12px;background:#3458ba;color:#fff;font:inherit;font-weight:600;cursor:pointer;text-align:center}
+.btn.ghost{background:#fff;color:#3458ba;border:1px solid #3458ba}.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.audio{display:flex;align-items:center;gap:10px;background:#eef2ff;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.audio button{border:0;background:#3458ba;color:#fff;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+#feedback{margin:12px 0 0;font-size:15px}.ok{color:#047857;font-weight:700}.no{color:#b91c1c;font-weight:700}
+.script{font-size:14px;background:#fffbea;border:1px solid #f3e3a3;border-radius:12px;padding:10px 12px;margin-top:10px;white-space:pre-line}
+.timer{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.phase{text-align:center;font-weight:700;color:#3458ba}
+.checks label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}
+textarea{width:100%;min-height:180px;border:1px solid #cbd5e1;border-radius:12px;padding:12px;font:inherit}
+.wc{font-size:13px;color:#526174;text-align:right}
+.note{font-size:13px;color:#526174}
+[hidden]{display:none!important}
+</style></head><body><main>
+<a href="../../index.html">← 전체 문제집</a>
+<h1>🧩 NCS 직업기초능력</h1>
+<p>PSAT형 공기업 필기 10문항 (5지선다)</p>
+<p class="note">실제 NCS 필기는 기관마다 영역·문항 수·선지 수(4지 또는 5지)가 다릅니다. 지원 기관의 채용 공고를 꼭 확인하세요.</p>
+<progress id="bar" max="10" value="0"></progress>
+<section id="card">
+  <div><span class="part" id="part"></span><small id="count"></small></div>
+  <div class="dir" id="dir"></div>
+  <div id="media"></div>
+  <h2 id="question"></h2>
+  <div id="body"></div>
+  <p id="feedback" role="status"></p>
+  <div id="extra"></div>
+  <button class="btn" id="next" hidden>다음 문제</button>
+  <button class="btn" id="restart" hidden>다시 풀기</button>
+</section>
+<small>AI 생성 연습용 자료 · 실제 시험 문제가 아니며 시험 주관 기관과 관련이 없습니다. 최신 출제 기준은 공식 안내를 확인하세요.</small>
+</main>
+<script>
+const EXAM={"lang": "ko-KR", "labels": "circle", "items": [{"type": "mcq", "part": "의사소통능력", "q": "다음 공지의 내용과 일치하는 것은?", "opts": ["입사 5년 차 직원도 신청할 수 있다.", "신청은 부서장 승인 후 확정된다.", "교육은 3월 중 2일 동안 진행된다.", "신청은 이메일로 접수한다.", "미이수자에게는 별도 불이익이 없다."], "a": 1, "ex": "부서장 승인 후 신청이 확정된다고 했습니다. 대상은 3년 차 이하, 교육은 4월, 신청은 사내 포털, 미이수자는 하반기 교육이 필수입니다.", "passage": "[사내 공지] 2026년 상반기 직무 교육 신청 안내\n○ 대상: 입사 3년 차 이하 전 직원\n○ 신청 기간: 3월 2일(월) ~ 3월 13일(금)\n○ 교육 일정: 4월 중 2일 과정(부서별 일정 별도 안내)\n○ 신청 방법: 사내 포털 → 교육 신청 메뉴\n○ 유의 사항: 부서장 승인 후 신청이 확정되며, 미이수자는 하반기 교육을 필수로 수강해야 함"}, {"type": "mcq", "part": "의사소통능력", "q": "밑줄 친 말의 쓰임이 바르지 않은 것은?", "opts": ["부장님께 보고서 <u>결재<\/u>를 받았다.", "카드로 물품 대금을 <u>결제<\/u>했다.", "회의 시간을 오후 3시로 <u>조정<\/u>했다.", "문서의 오류를 <u>수정<\/u>해 다시 제출했다.", "출장 비용을 <u>결재<\/u>하기 위해 카드를 꺼냈다."], "a": 4, "ex": "대금을 치르는 것은 \"결제\"이고, 상급자의 승인은 \"결재\"입니다. ⑤는 \"결제\"가 맞습니다."}, {"type": "mcq", "part": "수리능력", "q": "원가 20,000원인 상품에 25%의 이익을 붙여 정가를 정한 뒤, 정가에서 10% 할인해 팔았다. 이익은 얼마인가?", "opts": ["1,500원", "2,000원", "2,500원", "3,000원", "5,000원"], "a": 2, "ex": "정가 = 20,000×1.25 = 25,000원, 판매가 = 25,000×0.9 = 22,500원, 이익 = 22,500−20,000 = 2,500원입니다."}, {"type": "mcq", "part": "수리능력", "q": "다음 표에서 2024년 대비 2025년 A사 매출의 증가율은?", "opts": ["20%", "25%", "30%", "33%", "50%"], "a": 1, "ex": "(150−120)÷120×100 = 25%입니다.", "passage": "<table><tr><th>구분<\/th><th>2024년<\/th><th>2025년<\/th><\/tr><tr><td>A사 매출(억 원)<\/td><td>120<\/td><td>150<\/td><\/tr><tr><td>B사 매출(억 원)<\/td><td>200<\/td><td>210<\/td><\/tr><\/table>"}, {"type": "mcq", "part": "문제해결능력", "q": "다음 명제가 모두 참일 때 반드시 참인 것은?", "opts": ["민수는 회의에 참석했다.", "민수는 회의에 참석하지 않았다.", "보고서를 제출한 사람은 모두 회의에 참석했다.", "회의에 참석하지 않은 사람은 보고서를 제출하지 않았다.", "민수는 보고서를 나중에 제출할 것이다."], "a": 1, "ex": "\"참석 → 제출\"이 참이면 대우 \"미제출 → 미참석\"도 참입니다. 민수는 제출하지 않았으므로 참석하지 않았습니다.", "passage": "○ 회의에 참석한 사람은 모두 보고서를 제출했다.\n○ 민수는 보고서를 제출하지 않았다."}, {"type": "mcq", "part": "문제해결능력", "q": "A, B, C 세 팀이 1~3층에 한 팀씩 배치된다. 조건이 다음과 같을 때 반드시 참인 것은?", "opts": ["A팀은 3층이다.", "B팀은 1층이다.", "C팀은 2층이다.", "A팀은 2층이다.", "C팀은 3층이다."], "a": 1, "ex": "C가 1층이 아니고 A가 B보다 위층이므로 B가 1층이 아니면 A·C 중 하나가 1층이 되어 모순입니다. 따라서 B는 1층이고, A와 C는 2·3층 중 어디든 가능합니다.", "passage": "○ A팀은 B팀보다 위층에 있다.\n○ C팀은 1층이 아니다."}, {"type": "mcq", "part": "자원관리능력", "q": "다음 기준에 따른 출장비 총액은?", "opts": ["214,000원", "234,000원", "254,000원", "274,000원", "294,000원"], "a": 2, "ex": "교통비 54,000 + 숙박비 70,000×2박 = 140,000 + 일비 20,000×3일 = 60,000 → 합계 254,000원입니다.", "passage": "○ 출장 기간: 2박 3일\n○ 교통비: 왕복 54,000원\n○ 숙박비: 1박당 70,000원\n○ 일비: 1일당 20,000원"}, {"type": "mcq", "part": "자원관리능력", "q": "시간 관리 매트릭스에서 \"긴급하지 않지만 중요한 일\"에 해당하는 것은?", "opts": ["마감이 오늘인 보고서 작성", "갑자기 걸려 온 민원 전화 응대", "직무 역량 강화를 위한 자격증 공부", "불필요한 단체 메신저 확인", "예고 없이 온 방문객 응대"], "a": 2, "ex": "역량 개발, 계획 수립, 관계 구축처럼 장기적으로 중요한 일이 2사분면(긴급×, 중요○)에 해당합니다."}, {"type": "mcq", "part": "조직이해능력", "q": "제품이나 지역별로 독립적인 단위를 두고 각 단위가 생산·판매를 자체적으로 수행하는 조직 구조는?", "opts": ["기능별 조직", "사업부제 조직", "매트릭스 조직", "라인 조직", "팀제 조직"], "a": 1, "ex": "사업부제 조직은 제품·지역·고객별로 사업부를 나누어 자율적으로 운영합니다."}, {"type": "mcq", "part": "정보능력", "q": "다음 중 개인정보 보호 원칙에 어긋나는 사례는?", "opts": ["이용 목적을 알리고 동의를 받아 정보를 수집했다.", "보유 기간이 끝난 고객 정보를 파기했다.", "고객 명단을 동의 없이 협력사 마케팅에 제공했다.", "주민등록번호 뒷자리를 가려서 출력했다.", "접근 권한이 있는 직원만 고객 정보를 열람하게 했다."], "a": 2, "ex": "수집 목적 외 이용이나 제3자 제공은 별도 동의가 필요합니다."}]};
+const $=id=>document.getElementById(id);
+const items=EXAM.items;let i=0,score=0,mcqTotal=0,speakDone=0,speakTotal=0,timers=[];
+const LBL={ABCD:['(A)','(B)','(C)','(D)','(E)'],abcd:['(a)','(b)','(c)','(d)','(e)'],num:['1','2','3','4','5'],circle:['①','②','③','④','⑤'],hsk:['A','B','C','D','E']};
+function clearTimers(){timers.forEach(t=>clearInterval(t));timers=[];if(window.speechSynthesis)speechSynthesis.cancel()}
+function speak(text,lang){if(!window.speechSynthesis){alert('이 브라우저는 음성 재생을 지원하지 않습니다. 스크립트를 보고 풀어 주세요.');return}speechSynthesis.cancel();const parts=text.split('\n').filter(Boolean);parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.replace(/^[^:：\s]{1,12}[:：]\s*/,''));u.lang=lang||EXAM.lang||'en-US';u.rate=EXAM.rate||0.95;speechSynthesis.speak(u)})}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function start(){i=0;score=0;mcqTotal=items.filter(x=>x.type==='mcq').length;speakTotal=items.filter(x=>x.type!=='mcq').length;speakDone=0;show()}
+function show(){clearTimers();$('bar').max=items.length;$('bar').value=i;$('next').hidden=true;$('restart').hidden=true;$('feedback').textContent='';$('extra').replaceChildren();$('body').replaceChildren();$('media').replaceChildren();
+ if(i===items.length){$('part').textContent='결과';$('count').textContent='';$('dir').textContent='';let h='';if(mcqTotal)h+=`객관식 ${score} / ${mcqTotal} 정답`;if(speakTotal)h+=(h?'\n':'')+`말하기·쓰기 ${speakTotal}문항 자가 점검 완료`;$('question').textContent=h;$('restart').hidden=false;return}
+ const q=items[i];$('part').textContent=q.part||'';$('count').textContent=`문제 ${i+1} / ${items.length}`;$('dir').textContent=q.dir||'';
+ if(q.svg)$('media').append(el('div','figure',q.svg));
+ if(q.passage)$('media').append(el('div','passage',q.passage));
+ if(q.audio){const a=el('div','audio');const b=el('button',null,'▶ 듣기');b.onclick=()=>speak(q.audio,q.lang);a.append(b,el('span',null,'음성을 들은 뒤 답을 고르세요. (스크립트는 답을 고른 뒤 공개)'));$('media').append(a)}
+ $('question').innerHTML=q.q||'';
+ if(q.type==='mcq')renderMcq(q);else if(q.type==='speak')renderSpeak(q);else renderWrite(q)}
+function renderMcq(q){const lab=LBL[q.labels||EXAM.labels||'ABCD'];q.opts.forEach((o,k)=>{const b=el('button','opt');b.append(el('span','lb',lab[k]));b.append(el('span',null,q.hide?'':o));b.onclick=()=>{const ok=k===q.a;if(ok)score++;[...$('body').children].forEach((x,j)=>{x.disabled=true;if(q.hide)x.lastChild.textContent=q.opts[j];if(j===q.a)x.classList.add('correct')});if(!ok)b.classList.add('wrong');$('feedback').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'정답!':'오답.'}</span> 정답 ${lab[q.a]}. ${q.ex||''}`;if(q.audio)$('extra').append(el('div','script','📄 스크립트\n'+q.audio));finish()};$('body').append(b)})}
+function countdown(sec,label,done){const ph=el('div','phase',label),tm=el('div','timer');$('body').append(ph,tm);let s=sec;const f=()=>{tm.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};f();const t=setInterval(()=>{s--;f();if(s<=0){clearInterval(t);ph.remove();tm.remove();done()}},1000);timers.push(t)}
+let rec=null,chunks=[];
+function startRec(){if(!navigator.mediaDevices||!window.MediaRecorder)return;navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const au=el('audio');au.controls=true;au.src=URL.createObjectURL(new Blob(chunks));au.style.width='100%';$('extra').prepend(el('div','note','🎧 내 답변 다시 듣기'),au)};rec.start()}).catch(()=>{rec=null})}
+function stopRec(){if(rec&&rec.state==='recording')rec.stop();rec=null}
+function reveal(q){$('extra').append(el('div','script','💡 모범 답안 예시\n'+q.sample));const c=el('div','checks');c.append(el('div','note','스스로 점검해 보세요'));q.checks.forEach(t=>{const l=el('label');const cb=el('input');cb.type='checkbox';l.append(cb,el('span',null,t));c.append(l)});$('extra').append(c);speakDone++;finish()}
+function renderSpeak(q){const go=el('button','btn',q.prep?`준비 시작 (준비 ${q.prep}초 · 답변 ${q.resp}초)`:`답변 시작 (${q.resp}초)`);const rc=el('label','note');const cb=el('input');cb.type='checkbox';cb.checked=true;rc.append(cb,document.createTextNode(' 답변 녹음하기 (마이크 허용 필요, 기기에만 저장)'));const skip=el('button','btn ghost','타이머 없이 모범 답안 보기');$('body').append(go,rc,skip);
+ const answer=()=>{if(cb.checked)startRec();countdown(q.resp,'🎙 답변하세요',()=>{stopRec();reveal(q)})};
+ go.onclick=()=>{go.remove();rc.remove();skip.remove();if(q.prep)countdown(q.prep,'⏳ 준비 시간',()=>{answer()});else answer()};
+ skip.onclick=()=>{clearTimers();go.remove();rc.remove();skip.remove();reveal(q)}}
+function renderWrite(q){const ta=el('textarea');ta.placeholder='여기에 답안을 작성하세요';const wc=el('div','wc','0 words');ta.oninput=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' words'+(q.min?` (권장 ${q.min}단어 이상)`:'')};const b=el('button','btn','작성 완료 · 모범 답안 보기');b.onclick=()=>{b.disabled=true;reveal(q)};$('body').append(ta,wc,b)}
+function finish(){$('next').hidden=false;$('next').textContent=i===items.length-1?'결과 보기':'다음 문제';$('bar').value=i+1}
+$('next').onclick=()=>{stopRec();i++;show()};$('restart').onclick=start;start();
+</script></body></html>

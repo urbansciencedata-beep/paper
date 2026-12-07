@@ -1,0 +1,79 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오픽(OPIc) 문제집</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f0f4ff;color:#172343;margin:0;padding:20px;line-height:1.55}
+main{max-width:720px;margin:auto}a{color:#3458ba}
+section{background:#fff;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 5px 20px #182a4810}
+h1{font-size:clamp(24px,6vw,34px);margin:10px 0 4px}h2{font-size:19px;margin:8px 0 14px;white-space:pre-line}
+small{color:#526174}progress{width:100%;accent-color:#3458ba}
+.part{display:inline-block;font-size:12px;font-weight:700;background:#3458ba;color:#fff;border-radius:999px;padding:3px 10px;margin-right:6px}
+.dir{font-size:13px;color:#526174;margin:8px 0}
+.passage{background:#f6f8fd;border:1px solid #dbe3f3;border-radius:14px;padding:14px 16px;margin:10px 0;white-space:pre-line;font-size:15px}
+.passage table{border-collapse:collapse;width:100%;white-space:normal}.passage td,.passage th{border:1px solid #cbd5e1;padding:6px 8px;font-size:14px;text-align:left}
+.figure{text-align:center;margin:10px 0}.figure svg{max-width:100%;height:auto;border-radius:12px;border:1px solid #dbe3f3}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;padding:13px 14px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#172343;text-align:left;font:inherit;cursor:pointer}
+.opt .lb{font-weight:700;min-width:28px;color:#3458ba}
+.opt:disabled{cursor:default}.opt.correct{background:#d1fae5;border-color:#059669}.opt.wrong{background:#fee2e2;border-color:#dc2626}
+.btn{display:block;width:100%;padding:14px;margin:9px 0;border:0;border-radius:12px;background:#3458ba;color:#fff;font:inherit;font-weight:600;cursor:pointer;text-align:center}
+.btn.ghost{background:#fff;color:#3458ba;border:1px solid #3458ba}.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.audio{display:flex;align-items:center;gap:10px;background:#eef2ff;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.audio button{border:0;background:#3458ba;color:#fff;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+#feedback{margin:12px 0 0;font-size:15px}.ok{color:#047857;font-weight:700}.no{color:#b91c1c;font-weight:700}
+.script{font-size:14px;background:#fffbea;border:1px solid #f3e3a3;border-radius:12px;padding:10px 12px;margin-top:10px;white-space:pre-line}
+.timer{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.phase{text-align:center;font-weight:700;color:#3458ba}
+.checks label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}
+textarea{width:100%;min-height:180px;border:1px solid #cbd5e1;border-radius:12px;padding:12px;font:inherit}
+.wc{font-size:13px;color:#526174;text-align:right}
+.note{font-size:13px;color:#526174}
+[hidden]{display:none!important}
+</style></head><body><main>
+<a href="../../index.html">← 전체 문제집</a>
+<h1>🗣️ 오픽(OPIc)</h1>
+<p>Background Survey 기반 콤보 질문 10문항</p>
+<p class="note">실제 시험은 약 40분 동안 15문항 안팎으로 진행되며 준비 시간이 따로 없습니다. 문항마다 1~2분 안에 답하는 연습을 하세요.</p>
+<progress id="bar" max="10" value="0"></progress>
+<section id="card">
+  <div><span class="part" id="part"></span><small id="count"></small></div>
+  <div class="dir" id="dir"></div>
+  <div id="media"></div>
+  <h2 id="question"></h2>
+  <div id="body"></div>
+  <p id="feedback" role="status"></p>
+  <div id="extra"></div>
+  <button class="btn" id="next" hidden>다음 문제</button>
+  <button class="btn" id="restart" hidden>다시 풀기</button>
+</section>
+<small>AI 생성 연습용 자료 · 실제 시험 문제가 아니며 시험 주관 기관과 관련이 없습니다. 최신 출제 기준은 공식 안내를 확인하세요.</small>
+</main>
+<script>
+const EXAM={"lang": "en-US", "labels": "ABCD", "items": [{"type": "speak", "part": "자기소개", "q": "Let’s start the interview now. Tell me a little bit about yourself.", "prep": 0, "resp": 90, "sample": "Hi, my name is Minji, and I'm a third-year student majoring in business. I live in Seoul with my family. In my free time, I like going to parks and listening to music. These days, I'm preparing for job interviews, so I'm quite busy, but I try to keep a good balance between work and rest.", "checks": ["시간 안에 끝까지 말했다", "질문에 직접 답했다", "이유나 예시를 한 가지 이상 들었다", "문법·발음 실수를 2개 이하로 줄였다"]}, {"type": "speak", "part": "묘사", "q": "You indicated in the survey that you live in an apartment. Describe your home. What does it look like? How many rooms are there?", "prep": 0, "resp": 90, "sample": "I live in an apartment on the 12th floor. It has three bedrooms, a living room, a kitchen, and two bathrooms. My favorite place is the living room because it has a big window, so I can see the city lights at night. My room is small, but it is cozy and tidy.", "checks": ["시간 안에 끝까지 말했다", "질문에 직접 답했다", "이유나 예시를 한 가지 이상 들었다", "문법·발음 실수를 2개 이하로 줄였다"]}, {"type": "speak", "part": "루틴", "q": "Tell me about what you usually do at home on weekends, from morning to night.", "prep": 0, "resp": 90, "sample": "On weekends, I usually wake up late, around 10. After breakfast, I clean my room and do laundry. In the afternoon, I watch movies or video chat with my friends. In the evening, I often cook a simple dinner with my family. Before going to bed, I plan my schedule for the next week.", "checks": ["시간 안에 끝까지 말했다", "질문에 직접 답했다", "이유나 예시를 한 가지 이상 들었다", "문법·발음 실수를 2개 이하로 줄였다"]}, {"type": "speak", "part": "묘사", "q": "You said you like going to parks. Describe a park you often go to. Where is it, and what does it look like?", "prep": 0, "resp": 90, "sample": "I often go to a park near the Han River. It is about ten minutes from my house by bike. There is a long walking path along the river, a big lawn, and some convenience stores. In the evening, many people jog, ride bikes, or have picnics there. It is always lively but relaxing.", "checks": ["시간 안에 끝까지 말했다", "질문에 직접 답했다", "이유나 예시를 한 가지 이상 들었다", "문법·발음 실수를 2개 이하로 줄였다"]}, {"type": "speak", "part": "과거 경험", "q": "Tell me about a memorable experience you had at a park. What happened, and why was it memorable?", "prep": 0, "resp": 120, "sample": "Last spring, I went to the park with my friends to have a picnic. We ordered fried chicken and sat on the grass. Suddenly, it started to rain heavily, so we ran to a bridge to avoid the rain. We were all wet, but we laughed a lot. After the rain stopped, we saw a beautiful rainbow over the river. That is why I still remember that day.", "checks": ["과거 시제를 일관되게 썼다", "언제·누구와·무슨 일이 있었는지 순서대로 말했다", "왜 기억에 남는지 마무리했다", "1~2분 동안 이야기를 이어 갔다"]}, {"type": "speak", "part": "묘사", "q": "You indicated that you enjoy listening to music. What kind of music do you like, and who is your favorite musician?", "prep": 0, "resp": 90, "sample": "I like listening to calm pop and indie music. My favorite musician is a singer-songwriter who writes songs about everyday life. Her voice is soft, and her lyrics are very honest. When I feel stressed, her songs help me relax.", "checks": ["시간 안에 끝까지 말했다", "질문에 직접 답했다", "이유나 예시를 한 가지 이상 들었다", "문법·발음 실수를 2개 이하로 줄였다"]}, {"type": "speak", "part": "비교·변화", "q": "How has the way people listen to music changed over the years? Compare the past and the present.", "prep": 0, "resp": 120, "sample": "In the past, people bought CDs or downloaded MP3 files to listen to music. They had to choose carefully because each album cost money. These days, most people use streaming apps, so they can listen to millions of songs for a monthly fee. It is much more convenient, but I think people listen to whole albums less often than before.", "checks": ["과거와 현재를 분명히 대비했다", "In the past / These days 같은 표현을 썼다", "변화의 장단점을 덧붙였다", "1~2분 동안 이야기를 이어 갔다"]}, {"type": "speak", "part": "롤플레이: 질문하기", "q": "I’d like to give you a situation and ask you to act it out. A friend has a ticket for a concert this weekend. Call your friend and ask three or four questions about the concert.", "prep": 0, "resp": 90, "sample": "Hi, Jisoo! I heard you have tickets for the concert this weekend. Who's performing? What time does it start, and where is it? Also, how much was the ticket? And do you think there are any tickets left? I'd love to go with you.", "checks": ["전화 상황에 맞게 인사로 시작했다", "질문을 3~4개 했다", "의문문 어순을 정확히 썼다", "자연스럽게 마무리했다"]}, {"type": "speak", "part": "롤플레이: 문제 해결", "q": "Unfortunately, the concert tickets are sold out. Call your friend, explain the situation, and suggest two or three alternatives.", "prep": 0, "resp": 90, "sample": "Hey, it's me again. I'm sorry, but I just checked, and the concert tickets are all sold out. How about watching the live stream together at my place instead? Or we could go to a different concert next month. Another option is to see a movie this weekend. Let me know what you think.", "checks": ["상황을 먼저 설명했다", "대안을 2~3개 제시했다", "How about ~ / We could ~ 같은 제안 표현을 썼다", "상대의 의견을 묻고 마무리했다"]}, {"type": "speak", "part": "관련 경험", "q": "Have you ever had a problem with a plan you made with friends? Tell me what happened and how you solved it.", "prep": 0, "resp": 120, "sample": "Yes. Last year, my friends and I planned a trip to Busan, but our train was canceled because of a typhoon. At first, we were disappointed. Then we decided to change our plan and stay in Seoul. We visited a museum and went to a famous restaurant. In the end, it was a fun day, and we went to Busan a month later.", "checks": ["문제 상황을 구체적으로 설명했다", "해결 과정을 순서대로 말했다", "결과와 느낀 점으로 마무리했다", "1~2분 동안 이야기를 이어 갔다"]}]};
+const $=id=>document.getElementById(id);
+const items=EXAM.items;let i=0,score=0,mcqTotal=0,speakDone=0,speakTotal=0,timers=[];
+const LBL={ABCD:['(A)','(B)','(C)','(D)','(E)'],abcd:['(a)','(b)','(c)','(d)','(e)'],num:['1','2','3','4','5'],circle:['①','②','③','④','⑤'],hsk:['A','B','C','D','E']};
+function clearTimers(){timers.forEach(t=>clearInterval(t));timers=[];if(window.speechSynthesis)speechSynthesis.cancel()}
+function speak(text,lang){if(!window.speechSynthesis){alert('이 브라우저는 음성 재생을 지원하지 않습니다. 스크립트를 보고 풀어 주세요.');return}speechSynthesis.cancel();const parts=text.split('\n').filter(Boolean);parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.replace(/^[^:：\s]{1,12}[:：]\s*/,''));u.lang=lang||EXAM.lang||'en-US';u.rate=EXAM.rate||0.95;speechSynthesis.speak(u)})}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function start(){i=0;score=0;mcqTotal=items.filter(x=>x.type==='mcq').length;speakTotal=items.filter(x=>x.type!=='mcq').length;speakDone=0;show()}
+function show(){clearTimers();$('bar').max=items.length;$('bar').value=i;$('next').hidden=true;$('restart').hidden=true;$('feedback').textContent='';$('extra').replaceChildren();$('body').replaceChildren();$('media').replaceChildren();
+ if(i===items.length){$('part').textContent='결과';$('count').textContent='';$('dir').textContent='';let h='';if(mcqTotal)h+=`객관식 ${score} / ${mcqTotal} 정답`;if(speakTotal)h+=(h?'\n':'')+`말하기·쓰기 ${speakTotal}문항 자가 점검 완료`;$('question').textContent=h;$('restart').hidden=false;return}
+ const q=items[i];$('part').textContent=q.part||'';$('count').textContent=`문제 ${i+1} / ${items.length}`;$('dir').textContent=q.dir||'';
+ if(q.svg)$('media').append(el('div','figure',q.svg));
+ if(q.passage)$('media').append(el('div','passage',q.passage));
+ if(q.audio){const a=el('div','audio');const b=el('button',null,'▶ 듣기');b.onclick=()=>speak(q.audio,q.lang);a.append(b,el('span',null,'음성을 들은 뒤 답을 고르세요. (스크립트는 답을 고른 뒤 공개)'));$('media').append(a)}
+ $('question').innerHTML=q.q||'';
+ if(q.type==='mcq')renderMcq(q);else if(q.type==='speak')renderSpeak(q);else renderWrite(q)}
+function renderMcq(q){const lab=LBL[q.labels||EXAM.labels||'ABCD'];q.opts.forEach((o,k)=>{const b=el('button','opt');b.append(el('span','lb',lab[k]));b.append(el('span',null,q.hide?'':o));b.onclick=()=>{const ok=k===q.a;if(ok)score++;[...$('body').children].forEach((x,j)=>{x.disabled=true;if(q.hide)x.lastChild.textContent=q.opts[j];if(j===q.a)x.classList.add('correct')});if(!ok)b.classList.add('wrong');$('feedback').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'정답!':'오답.'}</span> 정답 ${lab[q.a]}. ${q.ex||''}`;if(q.audio)$('extra').append(el('div','script','📄 스크립트\n'+q.audio));finish()};$('body').append(b)})}
+function countdown(sec,label,done){const ph=el('div','phase',label),tm=el('div','timer');$('body').append(ph,tm);let s=sec;const f=()=>{tm.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};f();const t=setInterval(()=>{s--;f();if(s<=0){clearInterval(t);ph.remove();tm.remove();done()}},1000);timers.push(t)}
+let rec=null,chunks=[];
+function startRec(){if(!navigator.mediaDevices||!window.MediaRecorder)return;navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const au=el('audio');au.controls=true;au.src=URL.createObjectURL(new Blob(chunks));au.style.width='100%';$('extra').prepend(el('div','note','🎧 내 답변 다시 듣기'),au)};rec.start()}).catch(()=>{rec=null})}
+function stopRec(){if(rec&&rec.state==='recording')rec.stop();rec=null}
+function reveal(q){$('extra').append(el('div','script','💡 모범 답안 예시\n'+q.sample));const c=el('div','checks');c.append(el('div','note','스스로 점검해 보세요'));q.checks.forEach(t=>{const l=el('label');const cb=el('input');cb.type='checkbox';l.append(cb,el('span',null,t));c.append(l)});$('extra').append(c);speakDone++;finish()}
+function renderSpeak(q){const go=el('button','btn',q.prep?`준비 시작 (준비 ${q.prep}초 · 답변 ${q.resp}초)`:`답변 시작 (${q.resp}초)`);const rc=el('label','note');const cb=el('input');cb.type='checkbox';cb.checked=true;rc.append(cb,document.createTextNode(' 답변 녹음하기 (마이크 허용 필요, 기기에만 저장)'));const skip=el('button','btn ghost','타이머 없이 모범 답안 보기');$('body').append(go,rc,skip);
+ const answer=()=>{if(cb.checked)startRec();countdown(q.resp,'🎙 답변하세요',()=>{stopRec();reveal(q)})};
+ go.onclick=()=>{go.remove();rc.remove();skip.remove();if(q.prep)countdown(q.prep,'⏳ 준비 시간',()=>{answer()});else answer()};
+ skip.onclick=()=>{clearTimers();go.remove();rc.remove();skip.remove();reveal(q)}}
+function renderWrite(q){const ta=el('textarea');ta.placeholder='여기에 답안을 작성하세요';const wc=el('div','wc','0 words');ta.oninput=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' words'+(q.min?` (권장 ${q.min}단어 이상)`:'')};const b=el('button','btn','작성 완료 · 모범 답안 보기');b.onclick=()=>{b.disabled=true;reveal(q)};$('body').append(ta,wc,b)}
+function finish(){$('next').hidden=false;$('next').textContent=i===items.length-1?'결과 보기':'다음 문제';$('bar').value=i+1}
+$('next').onclick=()=>{stopRec();i++;show()};$('restart').onclick=start;start();
+</script></body></html>

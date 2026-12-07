@@ -1,0 +1,79 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>텝스 문제집</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f0f4ff;color:#172343;margin:0;padding:20px;line-height:1.55}
+main{max-width:720px;margin:auto}a{color:#3458ba}
+section{background:#fff;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 5px 20px #182a4810}
+h1{font-size:clamp(24px,6vw,34px);margin:10px 0 4px}h2{font-size:19px;margin:8px 0 14px;white-space:pre-line}
+small{color:#526174}progress{width:100%;accent-color:#3458ba}
+.part{display:inline-block;font-size:12px;font-weight:700;background:#3458ba;color:#fff;border-radius:999px;padding:3px 10px;margin-right:6px}
+.dir{font-size:13px;color:#526174;margin:8px 0}
+.passage{background:#f6f8fd;border:1px solid #dbe3f3;border-radius:14px;padding:14px 16px;margin:10px 0;white-space:pre-line;font-size:15px}
+.passage table{border-collapse:collapse;width:100%;white-space:normal}.passage td,.passage th{border:1px solid #cbd5e1;padding:6px 8px;font-size:14px;text-align:left}
+.figure{text-align:center;margin:10px 0}.figure svg{max-width:100%;height:auto;border-radius:12px;border:1px solid #dbe3f3}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;padding:13px 14px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#172343;text-align:left;font:inherit;cursor:pointer}
+.opt .lb{font-weight:700;min-width:28px;color:#3458ba}
+.opt:disabled{cursor:default}.opt.correct{background:#d1fae5;border-color:#059669}.opt.wrong{background:#fee2e2;border-color:#dc2626}
+.btn{display:block;width:100%;padding:14px;margin:9px 0;border:0;border-radius:12px;background:#3458ba;color:#fff;font:inherit;font-weight:600;cursor:pointer;text-align:center}
+.btn.ghost{background:#fff;color:#3458ba;border:1px solid #3458ba}.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.audio{display:flex;align-items:center;gap:10px;background:#eef2ff;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.audio button{border:0;background:#3458ba;color:#fff;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+#feedback{margin:12px 0 0;font-size:15px}.ok{color:#047857;font-weight:700}.no{color:#b91c1c;font-weight:700}
+.script{font-size:14px;background:#fffbea;border:1px solid #f3e3a3;border-radius:12px;padding:10px 12px;margin-top:10px;white-space:pre-line}
+.timer{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.phase{text-align:center;font-weight:700;color:#3458ba}
+.checks label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}
+textarea{width:100%;min-height:180px;border:1px solid #cbd5e1;border-radius:12px;padding:12px;font:inherit}
+.wc{font-size:13px;color:#526174;text-align:right}
+.note{font-size:13px;color:#526174}
+[hidden]{display:none!important}
+</style></head><body><main>
+<a href="../../index.html">← 전체 문제집</a>
+<h1>📗 텝스</h1>
+<p>청해·어휘·문법·독해 영역별 10문항</p>
+<p class="note">실제 시험은 청해 40문항, 어휘 30문항, 문법 30문항, 독해 35문항입니다. 청해 선택지는 소리로만 들려줍니다.</p>
+<progress id="bar" max="10" value="0"></progress>
+<section id="card">
+  <div><span class="part" id="part"></span><small id="count"></small></div>
+  <div class="dir" id="dir"></div>
+  <div id="media"></div>
+  <h2 id="question"></h2>
+  <div id="body"></div>
+  <p id="feedback" role="status"></p>
+  <div id="extra"></div>
+  <button class="btn" id="next" hidden>다음 문제</button>
+  <button class="btn" id="restart" hidden>다시 풀기</button>
+</section>
+<small>AI 생성 연습용 자료 · 실제 시험 문제가 아니며 시험 주관 기관과 관련이 없습니다. 최신 출제 기준은 공식 안내를 확인하세요.</small>
+</main>
+<script>
+const EXAM={"lang": "en-US", "labels": "abcd", "items": [{"type": "mcq", "part": "청해 Part I", "q": "Choose the most appropriate response.", "opts": ["No, I took a taxi yesterday.", "Tell me about it. It's been late all week.", "The station is near here.", "I'm glad you liked it."], "a": 1, "ex": "기차가 또 늦었다는 불평에 \"내 말이(Tell me about it)\" 하고 공감한 (b)가 자연스럽습니다.", "hide": true, "dir": "문장을 듣고 가장 알맞은 응답을 고르세요. 선택지는 들려주기만 합니다.", "audio": "I can't believe the train is late again.\nA. No, I took a taxi yesterday.\nB. Tell me about it. It's been late all week.\nC. The station is near here.\nD. I'm glad you liked it."}, {"type": "mcq", "part": "청해 Part I", "q": "Choose the most appropriate response.", "opts": ["Yes, it's mine.", "Not at all. Go ahead.", "I opened it last night.", "The window is closed."], "a": 1, "ex": "Do you mind ~?에 허락할 때는 \"Not at all(전혀 상관없어요)\"로 답합니다.", "hide": true, "dir": "문장을 듣고 가장 알맞은 응답을 고르세요. 선택지는 들려주기만 합니다.", "audio": "Do you mind if I open the window?\nA. Yes, it's mine.\nB. Not at all. Go ahead.\nC. I opened it last night.\nD. The window is closed."}, {"type": "mcq", "part": "어휘 Part I", "q": "A: How was the job interview?\nB: I think it went well. The manager seemed ______ by my experience.", "opts": ["impressed", "imposed", "impressive", "expressed"], "a": 0, "ex": "\"~에 감명받은\"은 be impressed by입니다. impressive는 \"인상적인\"으로 주어가 감명을 주는 쪽일 때 씁니다.", "dir": "빈칸에 가장 알맞은 것을 고르세요."}, {"type": "mcq", "part": "어휘 Part II", "q": "The company had to ______ thousands of heaters after customers reported safety problems.", "opts": ["remind", "recover", "recall", "reveal"], "a": 2, "ex": "결함 제품을 회수하는 것은 recall입니다.", "dir": "빈칸에 가장 알맞은 것을 고르세요."}, {"type": "mcq", "part": "문법 Part I", "q": "A: Why were you so late?\nB: If I ______ about the traffic, I would have left earlier.", "opts": ["know", "knew", "have known", "had known"], "a": 3, "ex": "주절이 would have p.p.인 가정법 과거완료이므로 if절은 had p.p.가 알맞습니다.", "dir": "빈칸에 가장 알맞은 것을 고르세요."}, {"type": "mcq", "part": "문법 Part II", "q": "The report, ______ was submitted yesterday, contains several errors.", "opts": ["that", "which", "what", "who"], "a": 1, "ex": "콤마 뒤 계속적 용법에는 that을 쓸 수 없고, 사물을 가리키므로 which가 정답입니다.", "dir": "빈칸에 가장 알맞은 것을 고르세요."}, {"type": "mcq", "part": "문법 Part II", "q": "Not until the meeting ended ______ the mistake in the budget.", "opts": ["she noticed", "did she notice", "she did notice", "noticed she"], "a": 1, "ex": "Not until ~이 문장 앞에 오면 주절은 도치되어 조동사 + 주어 + 동사원형 순서가 됩니다.", "dir": "빈칸에 가장 알맞은 것을 고르세요."}, {"type": "mcq", "part": "독해 Part I", "q": "Choose the option that best completes the passage.", "opts": ["managing emotions", "physical strength", "a lack of intelligence", "poor eyesight"], "a": 0, "ex": "뒤 문장에서 불안하거나 지루한 감정을 피하려고 미룬다고 설명하므로 \"감정 관리\"와 관련된다는 (a)가 알맞습니다.", "dir": "빈칸에 들어갈 가장 알맞은 것을 고르세요.", "passage": "Procrastination is often seen as a sign of laziness. However, psychologists argue that it is more closely related to ______. People tend to delay tasks that make them feel anxious or bored, choosing short-term relief over long-term goals."}, {"type": "mcq", "part": "독해 Part II", "q": "What is the main point of the passage?", "opts": ["Urban gardens offer social benefits but face an uncertain future.", "Urban gardens produce more food than farms do.", "Cities should ban the use of vacant land.", "Surveys about community gardens are unreliable."], "a": 0, "ex": "이웃과 교류하는 사회적 이점과 땅 주인이 개발하면 사라질 수 있다는 한계를 함께 말하므로 (a)가 요지입니다.", "dir": "글을 읽고 질문에 답하세요.", "passage": "Urban gardens have spread across many cities in recent years. Beyond providing fresh vegetables, these gardens give residents a place to meet neighbors they might otherwise never talk to. Several community surveys have found that people who join a garden report feeling more connected to their neighborhood. However, gardens often depend on vacant land that owners may later decide to develop, so their future is not always secure."}, {"type": "mcq", "part": "독해 Part III", "q": "What can be inferred from the passage?", "opts": ["Some gardens may disappear if landowners build on the land.", "Gardeners rarely talk to their neighbors.", "All urban gardens are on government property.", "Vegetables from urban gardens are expensive."], "a": 0, "ex": "정원이 나중에 개발될 수 있는 공터에 의존한다고 했으므로, 땅 주인이 건물을 지으면 일부 정원이 사라질 수 있다고 추론할 수 있습니다.", "dir": "글을 읽고 질문에 답하세요.", "passage": "Urban gardens have spread across many cities in recent years. Beyond providing fresh vegetables, these gardens give residents a place to meet neighbors they might otherwise never talk to. Several community surveys have found that people who join a garden report feeling more connected to their neighborhood. However, gardens often depend on vacant land that owners may later decide to develop, so their future is not always secure."}]};
+const $=id=>document.getElementById(id);
+const items=EXAM.items;let i=0,score=0,mcqTotal=0,speakDone=0,speakTotal=0,timers=[];
+const LBL={ABCD:['(A)','(B)','(C)','(D)','(E)'],abcd:['(a)','(b)','(c)','(d)','(e)'],num:['1','2','3','4','5'],circle:['①','②','③','④','⑤'],hsk:['A','B','C','D','E']};
+function clearTimers(){timers.forEach(t=>clearInterval(t));timers=[];if(window.speechSynthesis)speechSynthesis.cancel()}
+function speak(text,lang){if(!window.speechSynthesis){alert('이 브라우저는 음성 재생을 지원하지 않습니다. 스크립트를 보고 풀어 주세요.');return}speechSynthesis.cancel();const parts=text.split('\n').filter(Boolean);parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.replace(/^[^:：\s]{1,12}[:：]\s*/,''));u.lang=lang||EXAM.lang||'en-US';u.rate=EXAM.rate||0.95;speechSynthesis.speak(u)})}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function start(){i=0;score=0;mcqTotal=items.filter(x=>x.type==='mcq').length;speakTotal=items.filter(x=>x.type!=='mcq').length;speakDone=0;show()}
+function show(){clearTimers();$('bar').max=items.length;$('bar').value=i;$('next').hidden=true;$('restart').hidden=true;$('feedback').textContent='';$('extra').replaceChildren();$('body').replaceChildren();$('media').replaceChildren();
+ if(i===items.length){$('part').textContent='결과';$('count').textContent='';$('dir').textContent='';let h='';if(mcqTotal)h+=`객관식 ${score} / ${mcqTotal} 정답`;if(speakTotal)h+=(h?'\n':'')+`말하기·쓰기 ${speakTotal}문항 자가 점검 완료`;$('question').textContent=h;$('restart').hidden=false;return}
+ const q=items[i];$('part').textContent=q.part||'';$('count').textContent=`문제 ${i+1} / ${items.length}`;$('dir').textContent=q.dir||'';
+ if(q.svg)$('media').append(el('div','figure',q.svg));
+ if(q.passage)$('media').append(el('div','passage',q.passage));
+ if(q.audio){const a=el('div','audio');const b=el('button',null,'▶ 듣기');b.onclick=()=>speak(q.audio,q.lang);a.append(b,el('span',null,'음성을 들은 뒤 답을 고르세요. (스크립트는 답을 고른 뒤 공개)'));$('media').append(a)}
+ $('question').innerHTML=q.q||'';
+ if(q.type==='mcq')renderMcq(q);else if(q.type==='speak')renderSpeak(q);else renderWrite(q)}
+function renderMcq(q){const lab=LBL[q.labels||EXAM.labels||'ABCD'];q.opts.forEach((o,k)=>{const b=el('button','opt');b.append(el('span','lb',lab[k]));b.append(el('span',null,q.hide?'':o));b.onclick=()=>{const ok=k===q.a;if(ok)score++;[...$('body').children].forEach((x,j)=>{x.disabled=true;if(q.hide)x.lastChild.textContent=q.opts[j];if(j===q.a)x.classList.add('correct')});if(!ok)b.classList.add('wrong');$('feedback').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'정답!':'오답.'}</span> 정답 ${lab[q.a]}. ${q.ex||''}`;if(q.audio)$('extra').append(el('div','script','📄 스크립트\n'+q.audio));finish()};$('body').append(b)})}
+function countdown(sec,label,done){const ph=el('div','phase',label),tm=el('div','timer');$('body').append(ph,tm);let s=sec;const f=()=>{tm.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};f();const t=setInterval(()=>{s--;f();if(s<=0){clearInterval(t);ph.remove();tm.remove();done()}},1000);timers.push(t)}
+let rec=null,chunks=[];
+function startRec(){if(!navigator.mediaDevices||!window.MediaRecorder)return;navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const au=el('audio');au.controls=true;au.src=URL.createObjectURL(new Blob(chunks));au.style.width='100%';$('extra').prepend(el('div','note','🎧 내 답변 다시 듣기'),au)};rec.start()}).catch(()=>{rec=null})}
+function stopRec(){if(rec&&rec.state==='recording')rec.stop();rec=null}
+function reveal(q){$('extra').append(el('div','script','💡 모범 답안 예시\n'+q.sample));const c=el('div','checks');c.append(el('div','note','스스로 점검해 보세요'));q.checks.forEach(t=>{const l=el('label');const cb=el('input');cb.type='checkbox';l.append(cb,el('span',null,t));c.append(l)});$('extra').append(c);speakDone++;finish()}
+function renderSpeak(q){const go=el('button','btn',q.prep?`준비 시작 (준비 ${q.prep}초 · 답변 ${q.resp}초)`:`답변 시작 (${q.resp}초)`);const rc=el('label','note');const cb=el('input');cb.type='checkbox';cb.checked=true;rc.append(cb,document.createTextNode(' 답변 녹음하기 (마이크 허용 필요, 기기에만 저장)'));const skip=el('button','btn ghost','타이머 없이 모범 답안 보기');$('body').append(go,rc,skip);
+ const answer=()=>{if(cb.checked)startRec();countdown(q.resp,'🎙 답변하세요',()=>{stopRec();reveal(q)})};
+ go.onclick=()=>{go.remove();rc.remove();skip.remove();if(q.prep)countdown(q.prep,'⏳ 준비 시간',()=>{answer()});else answer()};
+ skip.onclick=()=>{clearTimers();go.remove();rc.remove();skip.remove();reveal(q)}}
+function renderWrite(q){const ta=el('textarea');ta.placeholder='여기에 답안을 작성하세요';const wc=el('div','wc','0 words');ta.oninput=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' words'+(q.min?` (권장 ${q.min}단어 이상)`:'')};const b=el('button','btn','작성 완료 · 모범 답안 보기');b.onclick=()=>{b.disabled=true;reveal(q)};$('body').append(ta,wc,b)}
+function finish(){$('next').hidden=false;$('next').textContent=i===items.length-1?'결과 보기':'다음 문제';$('bar').value=i+1}
+$('next').onclick=()=>{stopRec();i++;show()};$('restart').onclick=start;start();
+</script></body></html>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>한국사능력검정 문제집</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f0f4ff;color:#172343;margin:0;padding:20px;line-height:1.55}
+main{max-width:720px;margin:auto}a{color:#3458ba}
+section{background:#fff;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 5px 20px #182a4810}
+h1{font-size:clamp(24px,6vw,34px);margin:10px 0 4px}h2{font-size:19px;margin:8px 0 14px;white-space:pre-line}
+small{color:#526174}progress{width:100%;accent-color:#3458ba}
+.part{display:inline-block;font-size:12px;font-weight:700;background:#3458ba;color:#fff;border-radius:999px;padding:3px 10px;margin-right:6px}
+.dir{font-size:13px;color:#526174;margin:8px 0}
+.passage{background:#f6f8fd;border:1px solid #dbe3f3;border-radius:14px;padding:14px 16px;margin:10px 0;white-space:pre-line;font-size:15px}
+.passage table{border-collapse:collapse;width:100%;white-space:normal}.passage td,.passage th{border:1px solid #cbd5e1;padding:6px 8px;font-size:14px;text-align:left}
+.figure{text-align:center;margin:10px 0}.figure svg{max-width:100%;height:auto;border-radius:12px;border:1px solid #dbe3f3}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;padding:13px 14px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#172343;text-align:left;font:inherit;cursor:pointer}
+.opt .lb{font-weight:700;min-width:28px;color:#3458ba}
+.opt:disabled{cursor:default}.opt.correct{background:#d1fae5;border-color:#059669}.opt.wrong{background:#fee2e2;border-color:#dc2626}
+.btn{display:block;width:100%;padding:14px;margin:9px 0;border:0;border-radius:12px;background:#3458ba;color:#fff;font:inherit;font-weight:600;cursor:pointer;text-align:center}
+.btn.ghost{background:#fff;color:#3458ba;border:1px solid #3458ba}.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.audio{display:flex;align-items:center;gap:10px;background:#eef2ff;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.audio button{border:0;background:#3458ba;color:#fff;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+#feedback{margin:12px 0 0;font-size:15px}.ok{color:#047857;font-weight:700}.no{color:#b91c1c;font-weight:700}
+.script{font-size:14px;background:#fffbea;border:1px solid #f3e3a3;border-radius:12px;padding:10px 12px;margin-top:10px;white-space:pre-line}
+.timer{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.phase{text-align:center;font-weight:700;color:#3458ba}
+.checks label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}
+textarea{width:100%;min-height:180px;border:1px solid #cbd5e1;border-radius:12px;padding:12px;font:inherit}
+.wc{font-size:13px;color:#526174;text-align:right}
+.note{font-size:13px;color:#526174}
+[hidden]{display:none!important}
+</style></head><body><main>
+<a href="../../index.html">← 전체 문제집</a>
+<h1>🏯 한국사능력검정</h1>
+<p>심화 · 자료 제시형 5지선다 10문항</p>
+<p class="note">실제 심화 시험은 50문항 5지선다이며 80점 이상이면 1급입니다.</p>
+<progress id="bar" max="10" value="0"></progress>
+<section id="card">
+  <div><span class="part" id="part"></span><small id="count"></small></div>
+  <div class="dir" id="dir"></div>
+  <div id="media"></div>
+  <h2 id="question"></h2>
+  <div id="body"></div>
+  <p id="feedback" role="status"></p>
+  <div id="extra"></div>
+  <button class="btn" id="next" hidden>다음 문제</button>
+  <button class="btn" id="restart" hidden>다시 풀기</button>
+</section>
+<small>AI 생성 연습용 자료 · 실제 시험 문제가 아니며 시험 주관 기관과 관련이 없습니다. 최신 출제 기준은 공식 안내를 확인하세요.</small>
+</main>
+<script>
+const EXAM={"lang": "ko-KR", "labels": "circle", "items": [{"type": "mcq", "part": "선사", "q": "밑줄 친 '이 시대'의 생활 모습으로 옳은 것은?", "opts": ["철제 농기구로 농사를 지었다.", "거푸집으로 청동 도구를 만들었다.", "주로 동굴에 살며 이동 생활을 하였다.", "반달 돌칼로 벼 이삭을 잘랐다.", "빗살무늬 토기에 식량을 저장하였다."], "a": 4, "ex": "갈돌과 갈판, 가락바퀴는 신석기 시대 유물입니다. 반달 돌칼·거푸집은 청동기, 철제 농기구는 철기, 이동 생활은 구석기 시대입니다.", "dir": "다음 자료를 보고 물음에 답하세요.", "passage": "이 시대 유적에서는 곡물을 가는 데 쓴 갈돌과 갈판, 실을 뽑는 데 쓴 가락바퀴가 출토되었다. 사람들은 강가나 바닷가에 움집을 짓고 정착 생활을 시작하였다."}, {"type": "mcq", "part": "고대", "q": "다음 업적을 남긴 왕은?", "opts": ["광개토대왕", "장수왕", "미천왕", "고국천왕", "소수림왕"], "a": 0, "ex": "\"영락\" 연호, 백제 아신왕의 항복, 신라에 침입한 왜 격퇴는 광개토대왕의 업적입니다.", "dir": "다음 자료를 보고 물음에 답하세요.", "passage": "○ \"영락\"이라는 연호를 사용하였다.\n○ 백제를 공격하여 아신왕의 항복을 받았다.\n○ 신라에 침입한 왜를 군대를 보내 물리쳤다."}, {"type": "mcq", "part": "고대", "q": "다음 업적을 남긴 신라의 왕은?", "opts": ["선덕 여왕", "지증왕", "법흥왕", "진흥왕", "문무왕"], "a": 3, "ex": "화랑도의 국가 조직화, 한강 유역 확보, 대가야 정복, 순수비 건립은 진흥왕의 업적입니다.", "dir": "다음 자료를 보고 물음에 답하세요.", "passage": "○ 화랑도를 국가적인 조직으로 개편하였다.\n○ 한강 유역을 차지하고 대가야를 정복하였다.\n○ 넓힌 영토를 돌아보고 순수비를 세웠다."}, {"type": "mcq", "part": "고대", "q": "다음 정책을 추진한 왕은?", "opts": ["무열왕", "문무왕", "원성왕", "신문왕", "성덕왕"], "a": 3, "ex": "김흠돌의 난 진압, 관료전 지급과 녹읍 폐지, 국학 설립은 통일 신라 신문왕의 정책입니다.", "dir": "다음 자료를 보고 물음에 답하세요.", "passage": "○ 장인 김흠돌의 반란을 진압하고 귀족 세력을 숙청하였다.\n○ 관리에게 관료전을 지급하고 녹읍을 폐지하였다.\n○ 유학 교육 기관인 국학을 세웠다."}, {"type": "mcq", "part": "고려", "q": "다음 정책을 실시한 고려의 왕은?", "opts": ["성종", "태조", "현종", "광종", "공민왕"], "a": 3, "ex": "노비안검법과 과거제 실시는 왕권 강화를 꾀한 광종의 정책입니다.", "dir": "다음 자료를 보고 물음에 답하세요.", "passage": "○ 억울하게 노비가 된 사람을 조사해 양인으로 되돌리는 노비안검법을 실시하였다.\n○ 쌍기의 건의를 받아들여 과거제를 처음 시행하였다."}, {"type": "mcq", "part": "고려", "q": "다음 개혁을 추진한 왕은?", "opts": ["충선왕", "우왕", "공민왕", "충렬왕", "공양왕"], "a": 2, "ex": "쌍성총관부 공격과 철령 이북 수복, 정동행성 이문소 폐지, 전민변정도감 설치는 공민왕의 반원 자주·개혁 정책입니다.", "dir": "다음 자료를 보고 물음에 답하세요.", "passage": "○ 쌍성총관부를 공격하여 철령 이북의 땅을 되찾았다.\n○ 정동행성 이문소를 폐지하였다.\n○ 신돈을 등용하고 전민변정도감을 설치하였다."}, {"type": "mcq", "part": "조선 전기", "q": "다음 업적을 남긴 왕은?", "opts": ["세종", "성종", "태종", "세조", "정조"], "a": 0, "ex": "훈민정음 창제, 4군 6진 개척, 측우기 제작, 집현전 운영은 세종의 업적입니다.", "dir": "다음 자료를 보고 물음에 답하세요.", "passage": "○ 훈민정음을 창제하여 반포하였다.\n○ 최윤덕과 김종서를 보내 4군과 6진을 개척하였다.\n○ 측우기를 만들어 강우량을 측정하였다."}, {"type": "mcq", "part": "조선 후기", "q": "다음 자료에서 설명하는 제도는?", "opts": ["영정법", "대동법", "균역법", "호패법", "과전법"], "a": 1, "ex": "공납을 토지 결수에 따라 쌀·베·동전 등으로 내게 하고 경기도에서 처음 실시한 제도는 대동법입니다.", "dir": "다음 자료를 보고 물음에 답하세요.", "passage": "집집마다 토산물을 바치던 공납의 폐단을 줄이기 위해, 토지 결수를 기준으로 쌀이나 베, 동전 등으로 납부하게 하였다. 광해군 때 경기도에서 처음 실시되었다."}, {"type": "mcq", "part": "근대", "q": "다음 사건으로 옳은 것은?", "opts": ["을미사변", "임오군란", "동학 농민 운동", "아관 파천", "갑신정변"], "a": 4, "ex": "김옥균 등 급진 개화파가 우정총국 개국 축하연을 이용해 일으켰다가 3일 만에 실패한 정변은 갑신정변(1884)입니다.", "dir": "다음 자료를 보고 물음에 답하세요.", "passage": "김옥균, 박영효 등 급진 개화파는 우정총국 개국 축하연을 이용하여 정변을 일으키고 개혁 정강을 발표하였으나, 청군의 개입으로 3일 만에 실패하였다."}, {"type": "mcq", "part": "일제 강점기", "q": "다음 자료와 관련된 민족 운동은?", "opts": ["물산 장려 운동", "광주 학생 항일 운동", "3·1 운동", "6·10 만세 운동", "국채 보상 운동"], "a": 2, "ex": "1919년 전국적으로 일어난 만세 운동으로, 이를 계기로 상하이에 대한민국 임시 정부가 수립되었습니다.", "dir": "다음 자료를 보고 물음에 답하세요.", "passage": "1919년 민족 대표들이 독립 선언서를 발표한 뒤 만세 시위가 전국과 해외로 퍼져 나갔다. 이 운동을 계기로 여러 지역의 임시 정부가 통합되어 상하이에 대한민국 임시 정부가 수립되었다."}]};
+const $=id=>document.getElementById(id);
+const items=EXAM.items;let i=0,score=0,mcqTotal=0,speakDone=0,speakTotal=0,timers=[];
+const LBL={ABCD:['(A)','(B)','(C)','(D)','(E)'],abcd:['(a)','(b)','(c)','(d)','(e)'],num:['1','2','3','4','5'],circle:['①','②','③','④','⑤'],hsk:['A','B','C','D','E']};
+function clearTimers(){timers.forEach(t=>clearInterval(t));timers=[];if(window.speechSynthesis)speechSynthesis.cancel()}
+function speak(text,lang){if(!window.speechSynthesis){alert('이 브라우저는 음성 재생을 지원하지 않습니다. 스크립트를 보고 풀어 주세요.');return}speechSynthesis.cancel();const parts=text.split('\n').filter(Boolean);parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.replace(/^[^:：\s]{1,12}[:：]\s*/,''));u.lang=lang||EXAM.lang||'en-US';u.rate=EXAM.rate||0.95;speechSynthesis.speak(u)})}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function start(){i=0;score=0;mcqTotal=items.filter(x=>x.type==='mcq').length;speakTotal=items.filter(x=>x.type!=='mcq').length;speakDone=0;show()}
+function show(){clearTimers();$('bar').max=items.length;$('bar').value=i;$('next').hidden=true;$('restart').hidden=true;$('feedback').textContent='';$('extra').replaceChildren();$('body').replaceChildren();$('media').replaceChildren();
+ if(i===items.length){$('part').textContent='결과';$('count').textContent='';$('dir').textContent='';let h='';if(mcqTotal)h+=`객관식 ${score} / ${mcqTotal} 정답`;if(speakTotal)h+=(h?'\n':'')+`말하기·쓰기 ${speakTotal}문항 자가 점검 완료`;$('question').textContent=h;$('restart').hidden=false;return}
+ const q=items[i];$('part').textContent=q.part||'';$('count').textContent=`문제 ${i+1} / ${items.length}`;$('dir').textContent=q.dir||'';
+ if(q.svg)$('media').append(el('div','figure',q.svg));
+ if(q.passage)$('media').append(el('div','passage',q.passage));
+ if(q.audio){const a=el('div','audio');const b=el('button',null,'▶ 듣기');b.onclick=()=>speak(q.audio,q.lang);a.append(b,el('span',null,'음성을 들은 뒤 답을 고르세요. (스크립트는 답을 고른 뒤 공개)'));$('media').append(a)}
+ $('question').innerHTML=q.q||'';
+ if(q.type==='mcq')renderMcq(q);else if(q.type==='speak')renderSpeak(q);else renderWrite(q)}
+function renderMcq(q){const lab=LBL[q.labels||EXAM.labels||'ABCD'];q.opts.forEach((o,k)=>{const b=el('button','opt');b.append(el('span','lb',lab[k]));b.append(el('span',null,q.hide?'':o));b.onclick=()=>{const ok=k===q.a;if(ok)score++;[...$('body').children].forEach((x,j)=>{x.disabled=true;if(q.hide)x.lastChild.textContent=q.opts[j];if(j===q.a)x.classList.add('correct')});if(!ok)b.classList.add('wrong');$('feedback').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'정답!':'오답.'}</span> 정답 ${lab[q.a]}. ${q.ex||''}`;if(q.audio)$('extra').append(el('div','script','📄 스크립트\n'+q.audio));finish()};$('body').append(b)})}
+function countdown(sec,label,done){const ph=el('div','phase',label),tm=el('div','timer');$('body').append(ph,tm);let s=sec;const f=()=>{tm.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};f();const t=setInterval(()=>{s--;f();if(s<=0){clearInterval(t);ph.remove();tm.remove();done()}},1000);timers.push(t)}
+let rec=null,chunks=[];
+function startRec(){if(!navigator.mediaDevices||!window.MediaRecorder)return;navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const au=el('audio');au.controls=true;au.src=URL.createObjectURL(new Blob(chunks));au.style.width='100%';$('extra').prepend(el('div','note','🎧 내 답변 다시 듣기'),au)};rec.start()}).catch(()=>{rec=null})}
+function stopRec(){if(rec&&rec.state==='recording')rec.stop();rec=null}
+function reveal(q){$('extra').append(el('div','script','💡 모범 답안 예시\n'+q.sample));const c=el('div','checks');c.append(el('div','note','스스로 점검해 보세요'));q.checks.forEach(t=>{const l=el('label');const cb=el('input');cb.type='checkbox';l.append(cb,el('span',null,t));c.append(l)});$('extra').append(c);speakDone++;finish()}
+function renderSpeak(q){const go=el('button','btn',q.prep?`준비 시작 (준비 ${q.prep}초 · 답변 ${q.resp}초)`:`답변 시작 (${q.resp}초)`);const rc=el('label','note');const cb=el('input');cb.type='checkbox';cb.checked=true;rc.append(cb,document.createTextNode(' 답변 녹음하기 (마이크 허용 필요, 기기에만 저장)'));const skip=el('button','btn ghost','타이머 없이 모범 답안 보기');$('body').append(go,rc,skip);
+ const answer=()=>{if(cb.checked)startRec();countdown(q.resp,'🎙 답변하세요',()=>{stopRec();reveal(q)})};
+ go.onclick=()=>{go.remove();rc.remove();skip.remove();if(q.prep)countdown(q.prep,'⏳ 준비 시간',()=>{answer()});else answer()};
+ skip.onclick=()=>{clearTimers();go.remove();rc.remove();skip.remove();reveal(q)}}
+function renderWrite(q){const ta=el('textarea');ta.placeholder='여기에 답안을 작성하세요';const wc=el('div','wc','0 words');ta.oninput=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' words'+(q.min?` (권장 ${q.min}단어 이상)`:'')};const b=el('button','btn','작성 완료 · 모범 답안 보기');b.onclick=()=>{b.disabled=true;reveal(q)};$('body').append(ta,wc,b)}
+function finish(){$('next').hidden=false;$('next').textContent=i===items.length-1?'결과 보기':'다음 문제';$('bar').value=i+1}
+$('next').onclick=()=>{stopRec();i++;show()};$('restart').onclick=start;start();
+</script></body></html>
